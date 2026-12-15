@@ -49,7 +49,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val capabilities = DeviceCapabilities.detect(this)
-        val runtime = GoldMcRuntime()
+        val runtime = GoldMcRuntime(this)
         setContent { GoldMcApp(capabilities, runtime.inspect()) }
     }
 }
