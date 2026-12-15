@@ -1,19 +1,32 @@
-# GoldMC architecture notes
+file: /sec/root/mcp-agent/GoldMC-work/docs/ARCHITECTURE.md
+lines 1-30 of 30
+
+# GoldMC architecture and milestones
 
 ## Principles
-- Original launcher code; no PojavLauncher source or binaries are included.
-- Keep Android UI separate from game execution.
-- Detect hardware rather than assuming a single chipset.
-- Treat every runtime/native component as ABI- and API-specific.
-- Never report a game as launchable until runtime, bootstrap and renderer checks pass.
+- Original launcher implementation; no PojavLauncher source or binaries.
+- User supplies an existing Minecraft version folder. GoldMC does not install/download game files.
+- Android Storage Access Framework grants persisted access to user-selected files.
+- Keep UI, file discovery, authentication, runtime, renderer and input layers separate.
+- Every native component is ABI/API-specific; never claim compatibility without device testing.
+- Never report a game as launchable until authentication/entitlement, required local files, Java runtime, bootstrap and renderer checks pass.
 
-## Planned modules
-- `launcher-ui`: Compose screens, profiles and settings.
-- `device`: Android API, ABI, memory and graphics capability discovery.
-- `runtime`: Java runtime acquisition, validation and process lifecycle.
-- `game-installer`: version metadata, libraries, assets and client files.
-- `auth`: official account sign-in and token storage using Android Keystore-backed storage.
-- `graphics`: native renderer/translation backend and surface lifecycle.
-- `input`: touch layouts, keyboard, mouse and controller mappings.
+## Current source modules
+- `MainActivity`: Compose launcher, imported-version UI and memory target control.
+- `GameDirectoryManager`: persisted document-tree access and existing version-folder scan.
+- `DeviceCapabilities`: Android API, ABI and memory discovery.
+- `AndroidJavaRuntimeManager`: generic HTTPS/SHA-256 verified runtime archive installer foundation.
+- `GameRuntime`: execution contract; launch implementation remains pending.
 
-The current milestone contains `device`, the UI shell and the `runtime` contract only.
+## Remaining engine work
+1. Select and validate a redistributable Android/Bionic Java runtime per supported ABI.
+2. Implement VM invocation, process lifecycle, stdout/stderr and exit handling.
+3. Add Microsoft OAuth/ Xbox/XSTS/Minecraft Services authentication with a registered client ID and secure token storage.
+4. Inspect imported version JSON and local libraries/assets only; report missing dependencies rather than downloading them.
+5. Integrate an Android graphics translation backend and surface lifecycle.
+6. Add configurable touch layouts, keyboard/mouse and gamepad event mapping.
+7. Detect supported mod loaders and load locally supplied mods without downloading game files.
+8. Apply safe memory limits, renderer presets, diagnostics and crash reports.
+
+## Current limitation
+The project is not yet capable of launching Minecraft. The folder scanner is a file-discovery milestone, not a game bootstrapper.
