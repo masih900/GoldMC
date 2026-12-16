@@ -1,6 +1,3 @@
-file: /sec/root/mcp-agent/GoldMC-work/app/src/main/java/com/goldmc/launcher/MainActivity.kt
-lines 1-206 of 206
-
 package com.goldmc.launcher
 
 import android.content.Intent
@@ -80,7 +77,7 @@ private fun GoldMcApp(
     }
 
     val folderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
-        if (uri != null) scan(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+        if (uri != null) scan(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
 
     LaunchedEffect(Unit) {
