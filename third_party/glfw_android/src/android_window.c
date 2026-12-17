@@ -31,6 +31,7 @@
 #include "android_input_queue.h"
 
 #include <stdlib.h>
+#include <stdatomic.h>
 
 #include <poll.h>
 #include <stdio.h>
@@ -1452,4 +1453,3 @@ void _glfwSendJoystickConnectEvent(void) {
     };
     android_send_event(&event);
 }
-
