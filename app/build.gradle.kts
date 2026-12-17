@@ -35,13 +35,13 @@ android {
         debug { applicationIdSuffix = ".debug" }
     }
 
-    // Build the embedded JVM host, Android GLFW/EGL backend, GL4ES and OpenAL through the NDK.
     externalNativeBuild {
         cmake {
             path = file("src/main/cpp/CMakeLists.txt")
             version = "3.22.1"
         }
     }
+
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
