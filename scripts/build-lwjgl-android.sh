@@ -14,7 +14,7 @@ if [[ "${1:-}" == "--dry-run" ]]; then
   printf 'LWJGL source: %s @ %s\n' "$LWJGL_REPO" "$LWJGL_REV"
   printf 'Android API: %s\n' "$API_LEVEL"
   printf 'ABIs: %s\n' "${ABI_LIST[*]}"
-  printf 'Build command: ant -f config/linux/build.xml compile-native-platform (core, GLFW JNI, OpenGL, OpenAL, STB)\n'
+  printf 'Build command: ant -f build.xml compile-templates compile-native (core, GLFW JNI, OpenGL, OpenAL, STB)\n'
   exit 0
 fi
 
@@ -101,7 +101,7 @@ for abi in "${ABI_LIST[@]}"; do
       -Dbinding.opengles=false \
       -Dbinding.openvr=false \
       -Dbinding.sse=false \
-      compile-native
+      compile-templates compile-native
   )
 
   native_root="$SOURCE_DIR/bin/libs/native/linux/$arch"
