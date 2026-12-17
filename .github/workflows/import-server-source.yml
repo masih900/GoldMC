@@ -26,6 +26,8 @@ jobs:
           tar -tzf /tmp/goldmc-source.tar.gz >/dev/null
           tar -xzf /tmp/goldmc-source.tar.gz -C .
           rm -rf .goldmc-import
+          git fetch origin main
+          git checkout origin/main -- .github/workflows
       - name: Commit unpacked source tree
         shell: bash
         run: |
