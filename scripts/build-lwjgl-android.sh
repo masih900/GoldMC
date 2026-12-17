@@ -93,7 +93,7 @@ for abi in "${ABI_LIST[@]}"; do
       -Dbinding.xxhash=false \
       -Dbinding.yoga=false \
       -Dbinding.zstd=false \
-      -Dbinding.egl=true \
+      -Dbinding.egl=false \
       -Dbinding.glfw=true \
       -Dbinding.openal=true \
       -Dbinding.opengl=true \
