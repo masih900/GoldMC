@@ -51,6 +51,7 @@ for abi in "${ABI_LIST[@]}"; do
       -Dmodule.lwjgl=modules/lwjgl \
       -Dmodule.core.path=org/lwjgl \
       -Dmodule.opengl.path=org/lwjgl/opengl \
+      -Dmodule.opengles.path=org/lwjgl/opengles \
       -Dmodule.openal.path=org/lwjgl/openal \
       -Dmodule.glfw.path=org/lwjgl/glfw \
       -Dmodule.stb.path=org/lwjgl/stb \
@@ -97,7 +98,7 @@ for abi in "${ABI_LIST[@]}"; do
       -Dbinding.glfw=true \
       -Dbinding.openal=true \
       -Dbinding.stb=true \
-      -Dbinding.opengles=false \
+      -Dbinding.opengles=true \
       -Dbinding.openvr=false \
       -Dbinding.sse=false \
       compile-templates compile-native
