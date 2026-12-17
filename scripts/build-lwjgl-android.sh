@@ -61,6 +61,10 @@ for abi in "${ABI_LIST[@]}"; do
       -Dbinding.glfw=true \
       -Dbinding.openal=true \
       -Dbinding.stb=true \
+      -Dbinding.jawt=false \
+      -Dbinding.nuklear=false \
+      -Dbinding.par=false \
+      -Dbinding.xxhash=false \
       -Dbinding.opengles=false \
       -Dbinding.openvr=false \
       -Dbinding.tinyfd=false \
