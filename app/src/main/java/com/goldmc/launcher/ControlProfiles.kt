@@ -30,7 +30,7 @@ data class ControlProfile(val name: String, val bindings: List<ControlBinding>) 
             ControlBinding(GameAction.RIGHT, InputSource.KEYBOARD, KeyEvent.KEYCODE_D, "D"),
             ControlBinding(GameAction.JUMP, InputSource.KEYBOARD, KeyEvent.KEYCODE_SPACE, "Space"),
             ControlBinding(GameAction.SNEAK, InputSource.KEYBOARD, KeyEvent.KEYCODE_SHIFT_LEFT, "Left Shift"),
-            ControlBinding(GameAction.SPRINT, InputSource.KEYBOARD, KeyEvent.KEYCODE_CONTROL_LEFT, "Left Ctrl"),
+            ControlBinding(GameAction.SPRINT, InputSource.KEYBOARD, KeyEvent.KEYCODE_CTRL_LEFT, "Left Ctrl"),
             ControlBinding(GameAction.INVENTORY, InputSource.KEYBOARD, KeyEvent.KEYCODE_E, "E"),
             ControlBinding(GameAction.CHAT, InputSource.KEYBOARD, KeyEvent.KEYCODE_T, "T"),
             ControlBinding(GameAction.PAUSE, InputSource.KEYBOARD, KeyEvent.KEYCODE_ESCAPE, "Escape"),
