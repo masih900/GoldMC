@@ -64,7 +64,7 @@ class MinecraftVersionInstaller(context: Context) {
         installMarker.delete()
         val metadataTemp = File(versionDir, "version.json.part")
         downloadToFile(version.url, metadataTemp, version.sha1) { read, total ->
-            onProgress(InstallProgress("Version metadata", if (total > 0) read.coerceAtMost(total) else read, if (total > 0) total else 1, version.id))
+            onProgress(InstallProgress("Version metadata", (if (total > 0) read.coerceAtMost(total) else read).coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), (if (total > 0) total else 1L).coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), version.id))
         }
         val metadata = JSONObject(metadataTemp.readText())
         require(metadata.optString("id") == version.id) { "Mojang metadata ID does not match the selected version." }
@@ -76,7 +76,7 @@ class MinecraftVersionInstaller(context: Context) {
         val clientSha = client.optString("sha1").takeIf { it.matches(Regex("[a-fA-F0-9]{40}")) }
         if (!clientJar.isFile || !matchesSha1(clientJar, clientSha)) {
             downloadToFile(clientUrl, File(versionDir, "client.jar.part"), clientSha) { read, total ->
-                onProgress(InstallProgress("Minecraft client", read, total, version.id))
+                onProgress(InstallProgress("Minecraft client", read.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), total.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), version.id))
             }
             promote(File(versionDir, "client.jar.part"), clientJar)
         }
