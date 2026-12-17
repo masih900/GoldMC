@@ -18,6 +18,9 @@ on:
       - 'third_party/**'
       - 'gradle.properties'
       - '.github/workflows/android.yml'
+concurrency:
+  group: goldmc-android-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
