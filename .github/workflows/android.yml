@@ -7,14 +7,17 @@ on:
       - '**.kt'
       - '**.kts'
       - '**.xml'
-      - 'gradle.properties'
-      - '.github/workflows/android.yml'
       - '**.cpp'
       - '**.c'
       - '**.h'
-      - 'CMakeLists.txt'
+      - '**.txt'
+      - '**.cmake'
+      - '**/CMakeLists.txt'
+      - '**.sh'
       - 'scripts/**'
       - 'third_party/**'
+      - 'gradle.properties'
+      - '.github/workflows/android.yml'
 permissions:
   contents: read
 jobs:
@@ -30,13 +33,21 @@ jobs:
         with:
           packages: 'platform-tools'
           accept-android-sdk-licenses: true
-      - name: Install Android SDK packages
+      - name: Install Android SDK and NDK packages
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018' 'cmake;3.22.1'
+      - name: Install Apache Ant
+        run: sudo apt-get update && sudo apt-get install -y ant
+      - name: Build Android LWJGL core, GLFW, OpenGL and OpenAL natives
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
+          ./scripts/build-lwjgl-android.sh
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Assemble debug APK
-        run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug
+      - name: Run unit tests and assemble debug APK
+        env:
+          GOLDMC_MICROSOFT_CLIENT_ID: ${{ secrets.GOLDMC_MICROSOFT_CLIENT_ID }}
+        run: gradle --no-daemon -PGOLDMC_MICROSOFT_CLIENT_ID="$GOLDMC_MICROSOFT_CLIENT_ID" :app:testDebugUnitTest :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: GoldMC-debug-apk
