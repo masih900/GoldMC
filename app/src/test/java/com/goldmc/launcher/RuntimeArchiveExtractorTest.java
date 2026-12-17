@@ -32,7 +32,7 @@ public class RuntimeArchiveExtractorTest {
             File javaLink = new File(runtimeRoot, "bin/java");
             assertTrue(Files.isSymbolicLink(javaLink.toPath()));
             assertEquals(Path.of("../lib/java"), Files.readSymbolicLink(javaLink.toPath()));
-            assertEquals("JAVA_VERSION=21", Files.readString(new File(runtimeRoot, "release").toPath()));
+            assertEquals("JAVA_VERSION=21", new String(Files.readAllBytes(new File(runtimeRoot, "release").toPath()), StandardCharsets.UTF_8));
         } finally {
             deleteRecursively(temp);
         }
