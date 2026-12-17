@@ -11,6 +11,7 @@ android {
 
     defaultConfig {
         applicationId = "com.goldmc.launcher"
+        manifestPlaceholders["appAuthRedirectScheme"] = "com.goldmc.launcher"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
