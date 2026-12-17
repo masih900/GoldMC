@@ -41,5 +41,5 @@ class PerformanceManager(context: Context) {
         }
     } else "Not available on this Android version"
 
-    fun processPssMb(): Int = Debug.getPss() / 1024
+    fun processPssMb(): Int = (Debug.getPss() / 1024L).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
 }
