@@ -2,13 +2,19 @@ name: GoldMC Android Build
 on:
   workflow_dispatch:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, goldmc/server-source-import ]
     paths:
       - '**.kt'
       - '**.kts'
       - '**.xml'
       - 'gradle.properties'
       - '.github/workflows/android.yml'
+      - '**.cpp'
+      - '**.c'
+      - '**.h'
+      - 'CMakeLists.txt'
+      - 'scripts/**'
+      - 'third_party/**'
 permissions:
   contents: read
 jobs:
@@ -25,12 +31,12 @@ jobs:
           packages: 'platform-tools'
           accept-android-sdk-licenses: true
       - name: Install Android SDK packages
-        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018' 'cmake;3.22.1'
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
       - name: Assemble debug APK
-        run: gradle --no-daemon :app:assembleDebug
+        run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: GoldMC-debug-apk

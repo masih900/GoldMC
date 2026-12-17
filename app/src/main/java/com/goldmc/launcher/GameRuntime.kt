@@ -2,11 +2,9 @@ package com.goldmc.launcher
 
 import android.content.Context
 
-/** Contract for game execution; installation and process launching are separate milestones. */
+/** Readiness snapshot for the installed Android/Bionic Java runtime. */
 interface GameRuntime {
     fun inspect(): RuntimeStatus
-    suspend fun prepare(versionId: String): RuntimeResult
-    suspend fun launch(versionId: String, memoryMb: Int): RuntimeResult
 }
 
 data class RuntimeStatus(
@@ -15,30 +13,29 @@ data class RuntimeStatus(
     val detail: String,
 )
 
-sealed interface RuntimeResult {
-    data class Failure(val reason: String) : RuntimeResult
-}
-
 class GoldMcRuntime(context: Context) : GameRuntime {
     private val runtimeManager = AndroidJavaRuntimeManager(context)
+    private val jvmProvider = InstalledAndroidJvmProvider(context)
+    private val nativeBridge = NativeEmbeddedJvmBridge()
 
     override fun inspect(): RuntimeStatus {
         val installed = runtimeManager.installedRuntimes()
-        val matching = installed.firstOrNull { it.abi in android.os.Build.SUPPORTED_ABIS }
+        val processAbi = android.os.Build.SUPPORTED_ABIS.firstOrNull()
+        val matching = installed.filter { it.abi == processAbi }.minByOrNull { it.majorVersion }
+        val jvmLibrary = jvmProvider.jvmLibraryFile()
+        val bridgeLoaded = nativeBridge.isLoaded()
         return RuntimeStatus(
-            installed = matching != null,
-            engineName = "GoldMC Android Java Runtime",
+            installed = jvmLibrary != null,
+            engineName = "GoldMC Embedded Android Java Runtime",
             detail = when {
-                matching != null -> "Runtime ${matching.version} (${matching.abi}) is installed. Game bootstrap and graphics bridge are still required."
+                jvmLibrary != null && bridgeLoaded ->
+                    "${jvmProvider.runtimeVersion() ?: "Android Java"} (${jvmProvider.runtimeAbi()}) and native host library are present. JNI_CreateJavaVM and the runtime still require device verification."
+                jvmLibrary != null ->
+                    "${jvmProvider.runtimeVersion() ?: "Android Java"} (${jvmProvider.runtimeAbi()}) is installed, but GoldMC's native JVM bridge is not loaded for this ABI."
+                matching != null -> "Runtime ${matching.version} (${matching.abi}) is present, but its libjvm.so could not be located."
                 installed.isNotEmpty() -> "A runtime is installed, but none matches this device's ABI."
-                else -> "No Android-compatible Java runtime is installed. Runtime catalog and game execution integration are still pending."
+                else -> "No Android-compatible Java runtime is installed. Install a catalog runtime or import an Android/Bionic JRE matching this device's ABI."
             }
         )
     }
-
-    override suspend fun prepare(versionId: String): RuntimeResult =
-        RuntimeResult.Failure("Minecraft version installation is not implemented yet.")
-
-    override suspend fun launch(versionId: String, memoryMb: Int): RuntimeResult =
-        RuntimeResult.Failure("Minecraft process launching and graphics integration are not implemented yet.")
 }

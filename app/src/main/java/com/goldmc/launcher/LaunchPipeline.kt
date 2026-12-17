@@ -26,6 +26,7 @@ interface AndroidJvmProvider {
 }
 interface GraphicsBackend {
     val id: String
+    /** True when the platform backend is packaged/loadable, not proof of game compatibility. */
     fun isAvailable(): Boolean
 }
 interface MinecraftProcessEngine {

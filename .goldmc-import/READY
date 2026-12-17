@@ -1,1 +1,0 @@
-GoldMC server source archive is stored in numbered chunks. The import workflow reassembles and extracts it, then commits the complete source tree.
