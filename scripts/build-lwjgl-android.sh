@@ -45,7 +45,7 @@ for abi in "${ABI_LIST[@]}"; do
   echo "[GoldMC] Building LWJGL core/GLFW/OpenGL/OpenAL/STB JNI for $abi (Android API $API_LEVEL)"
   (
     cd "$SOURCE_DIR"
-    LWJGL_BUILD_ARCH="$arch" ant -f config/linux/build.xml \
+    LWJGL_BUILD_ARCH="$arch" ant -f build.xml \
       -Dbuild.arch="$arch" \
       -Dndk.abi="$API_LEVEL" \
       -Dmodule.lwjgl=modules/lwjgl \
@@ -101,7 +101,7 @@ for abi in "${ABI_LIST[@]}"; do
       -Dbinding.opengles=false \
       -Dbinding.openvr=false \
       -Dbinding.sse=false \
-      compile-native-platform
+      compile-native
   )
 
   native_root="$SOURCE_DIR/bin/libs/native/linux/$arch"
