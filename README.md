@@ -32,7 +32,7 @@ GoldMC can install official vanilla versions from Mojang's version manifest, inc
 - Physical-device compatibility and performance testing.
 
 ## Build
-The project uses Android Gradle Plugin 8.7.3, Kotlin 2.0.21, compile SDK 35, min SDK 26, and Java 17 bytecode. The GitHub Actions workflow builds the debug APK. APK compilation is intentionally deferred until the planned source implementation pass is complete.
+The project uses Android Gradle Plugin 8.7.3, Kotlin 2.0.21, compile SDK 35, min SDK 26, and Java 17 bytecode. GitHub Actions now runs Kotlin/JVM unit tests in a separate job that does not depend on the LWJGL native build. The full Android job builds the Android-native graphics/audio libraries first, then runs Gradle tests and assembles the debug APK; the APK artifact is uploaded only after that job succeeds. A successful unit-test job does not mean the native build or APK build succeeded.
 
 ## Compatibility
 Android 8.0/API 26 is the declared minimum. ARM64 is the primary target; each ABI requires a matching Android-native runtime and graphics dependencies. This does not imply support for every Android device or Minecraft version.
