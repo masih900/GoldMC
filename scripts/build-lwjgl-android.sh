@@ -88,15 +88,14 @@ for abi in "${ABI_LIST[@]}"; do
       -Dbinding.tinyexr=false \
       -Dbinding.tinyfd=false \
       -Dbinding.tootle=false \
-      -Dbinding.vulkan=false \
+      -Dbinding.vulkan=true \
       -Dbinding.vma=false \
       -Dbinding.xxhash=false \
       -Dbinding.yoga=false \
       -Dbinding.zstd=false \
-      -Dbinding.egl=false \
+      -Dbinding.egl=true \
       -Dbinding.glfw=true \
       -Dbinding.openal=true \
-      -Dbinding.opengl=true \
       -Dbinding.stb=true \
       -Dbinding.opengles=false \
       -Dbinding.openvr=false \
