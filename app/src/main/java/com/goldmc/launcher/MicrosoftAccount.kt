@@ -99,7 +99,8 @@ class GoldMcMicrosoftAccountProvider(
         withContext(Dispatchers.IO) {
             runCatching {
                 config.validate()?.let { error(it) }
-                val response = AuthorizationResponse.fromIntent(result)
+                val authIntent = result ?: error("Microsoft sign-in returned no result intent.")
+                val response = AuthorizationResponse.fromIntent(authIntent)
                 val exception = AuthorizationException.fromIntent(result)
                 if (exception != null) throw IllegalStateException(exception.errorDescription ?: exception.message)
                 val authResponse = response ?: error("Microsoft sign-in was cancelled or returned no authorization code.")
@@ -224,7 +225,7 @@ class GoldMcMicrosoftAccountProvider(
         val profile = getJson("https://api.minecraftservices.com/minecraft/profile", minecraftToken)
         val id = profile.getString("id")
         val uuid = id.replace(Regex("(.{8})(.{4})(.{4})(.{4})(.{12})"), "$1-$2-$3-$4-$5")
-        MinecraftSession(
+        return MinecraftSession(
             accessToken = minecraftToken,
             playerUuid = uuid,
             playerName = profile.getString("name"),
